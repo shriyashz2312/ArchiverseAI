@@ -1,0 +1,18 @@
+npm run dev
+
+python scripts/train_classifier.py
+
+python scripts/classify_blueprint.py "path/to/image.png"
+
+=========================================
+DATABASE & DATA MANAGEMENT MODULE:
+- Real SQLite database stored at: data/archiverse.db
+- Visual Dashboard: Open the "Data Center" tab in the top navigation bar.
+- Auto-tracks: Every 2D-to-3D blueprint reconstruction, ML layout class, confidence score, processing time, template matching, and spatial metadata (walls, rooms, components).
+- Database API endpoints:
+  * GET    /api/database/records
+  * GET    /api/database/stats
+  * GET    /api/database/records/:id
+  * DELETE /api/database/records/:id
+  * DELETE /api/database/records
+  * POST   /api/database/records

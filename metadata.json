@@ -1,0 +1,6 @@
+{
+  "name": "Archiverse AI - Smart 2D-to-3D Airport System",
+  "description": "An academic visualizer and engineering system converting 2D plans to fully interactive 3D twins, integrated with the AEGIS-X real-time airport emergency intelligence and evacuation safety simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# SQLite database (local persistence, do not commit)
+data/
+
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+
+# Local temporary files and datasets
+desktop.ini
+scratch/
+dataset/

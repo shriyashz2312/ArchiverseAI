@@ -1,0 +1,362 @@
+<USER_REQUEST>
+Build a new developer/testing feature for the existing ArchiVerse AI project called:
+
+"Reconstruction Test Lab"
+
+IMPORTANT:
+- Do NOT retrain the ML model.
+- Do NOT change the existing ML classifier.
+- Do NOT change confidence thresholds.
+- Do NOT change the existing reconstruction algorithm.
+- Do NOT redesign the existing application UI.
+- Do NOT remove or break Data Center.
+- Do NOT change the existing database schema unless absolutely required.
+- Reuse the existing reconstruction API and existing database functionality.
+- Make the smallest clean implementation possible.
+
+GOAL:
+Create a Test Lab that allows us to systematically test the existing ArchiVerse AI reconstruction pipeline across the 10 supported blueprint classes.
+
+Supported classes are:
+
+1. atlanta
+2. doublepier
+3. heathrow
+4. indira
+5. lshape
+6. rectangle
+7. simple_square
+8. square
+9. tshape
+10. ushape
+
+--------------------------------------------------
+1. TEST LAB UI
+--------------------------------------------------
+
+Create a new page/component:
+
+src/components/ReconstructionTestLab.tsx
+
+Add a navigation entry/button for:
+
+"RECONSTRUCTION TEST LAB"
+
+The UI should match the existing ArchiVerse AI futuristic design.
+
+Show:
+
+- Total tests
+- Passed tests
+- Failed tests
+- Classification accuracy
+- Average confidence
+- Average processing time
+
+Then show a test-results table:
+
+| Test | Actual Class | Predicted Class | Confidence | Template | Processing Time | Validation | Result |
+
+Use existing project components/styles where possible.
+
+Do NOT create a completely different visual design.
+
+--------------------------------------------------
+2. TEST INPUTS
+--------------------------------------------------
+
+The Test Lab should allow selecting test images from the existing dataset.
+
+Use the existing dataset structure.
+
+Do NOT create fake images.
+
+Do NOT generate synthetic test results.
+
+If direct browser access to the dataset is not currently available, create a small backend endpoint that safely exposes the available test-image filenames/paths without exposing unrelated files.
+
+Prefer using existing labeled dataset images.
+
+IMPORTANT:
+The actual class must come from the dataset folder/class label.
+
+Example:
+
+dataset/rectangle/image123.png
+
+Actual class = rectangle
+
+Do NOT use the model prediction as the actual class.
+
+--------------------------------------------------
+3. RUN TEST
+--------------------------------------------------
+
+Add:
+
+[ RUN TEST ]
+
+When clicked:
+
+1. Select the test image.
+2. Send it through the EXISTING /api/reconstruct pipeline.
+3. Capture the actual response.
+4. Record:
+   - actualClass
+   - predictedClass
+   - confidence
+   - matchedTemplate
+   - processingTimeMs
+   - reconstruction status
+   - wall count if available
+   - room count if available
+   - component count if available
+   - validation result if available
+
+Do not duplicate reconstruction logic.
+
+Reuse the existing API.
+
+--------------------------------------------------
+4. PASS / FAIL LOGIC
+--------------------------------------------------
+
+For classification:
+
+PASS if:
+
+actualClass === predictedClass
+
+FAIL otherwise.
+
+Do NOT define pass/fail using confidence alone.
+
+For reconstruction validation:
+
+Use the existing validation result if available.
+
+Do not invent validation metrics.
+
+--------------------------------------------------
+5. BATCH TESTING
+--------------------------------------------------
+
+Add an option:
+
+[ RUN BATCH TEST ]
+
+Allow testing multiple images.
+
+Default batch:
+
+25 images per class if enough images are available.
+
+Maximum:
+
+250 images per class.
+
+Do NOT automatically run thousands of images.
+
+Allow the user to select:
+
+- Number of classes
+- Images per class
+
+Example:
+
+Classes: All 10
+Images/class: 25
+
+Total tests:
+
+250
+
+The batch should process sequentially or with safe concurrency so that the existing server is not overloaded.
+
+--------------------------------------------------
+6. RESULTS
+--------------------------------------------------
+
+Calculate metrics ONLY from actual test results.
+
+Classification:
+
+Accuracy
+Precision
+Recall
+F1-score
+Confusion Matrix
+
+If practical, use the existing Python/scikit-learn environment for these calculations.
+
+Do NOT hard-code any metric.
+
+Do NOT display 100% unless the actual test results produce 100%.
+
+Show:
+
+"Measured on current test set"
+
+and clearly distinguish these results from the existing training/validation accuracy.
+
+--------------------------------------------------
+7. CONFUSION MATRIX
+--------------------------------------------------
+
+Create a simple 10 × 10 confusion matrix for the supported classes.
+
+Rows:
+
+Actual class
+
+Columns:
+
+Predicted class
+
+Use the actual test results.
+
+Make it readable in the existing UI.
+
+--------------------------------------------------
+8. TEST RESULT DETAILS
+--------------------------------------------------
+
+Clicking a test result should show:
+
+Input image
+Actual class
+Predicted class
+Confidence
+Matched template
+Processing time
+Validation status
+Walls
+Rooms
+Components
+Database record ID if available
+
+If a field is unavailable from the existing API, show:
+
+"N/A"
+
+Do NOT invent values.
+
+--------------------------------------------------
+9. DATABASE
+--------------------------------------------------
+
+Reuse the existing database system.
+
+Do NOT create a second database.
+
+If the existing reconstruction API already stores the test reconstruction in the Data Center, reuse that record.
+
+Do not duplicate records unnecessarily.
+
+If adding a test identifier is necessary, use the smallest possible change.
+
+--------------------------------------------------
+10. EXPORT
+--------------------------------------------------
+
+Add:
+
+[ EXPORT CSV ]
+
+The CSV should contain:
+
+testId
+imageName
+actualClass
+predictedClass
+confidence
+matchedTemplate
+processingTimeMs
+status
+validationStatus
+
+Only export real measured values.
+
+--------------------------------------------------
+11. SAFETY / EXISTING PROJECT
+--------------------------------------------------
+
+Before making changes:
+
+1. Inspect the existing project structure.
+2. Find the existing reconstruction API.
+3. Find the existing Data Center/database implementation.
+4. Find how dataset images are currently stored.
+5. Reuse existing utilities wherever possible.
+
+Do NOT rewrite existing architecture.
+
+Do NOT modify:
+
+- scripts/train_classifier.py
+- scripts/classify_blueprint.py
+- models/blueprint_classifier.pth
+- existing reconstruction engine
+
+unless absolutely necessary.
+
+--------------------------------------------------
+12. VERIFICATION
+--------------------------------------------------
+
+After implementation:
+
+1. Run TypeScript check.
+2. Start the existing development server.
+3. Verify the Test Lab opens.
+4. Run ONE test image from each of the 10 classes.
+5. Verify:
+   - actual class comes from dataset folder
+   - prediction comes from ML
+   - confidence comes from ML
+   - matched template comes from existing mapping
+   - processing time is measured
+   - result is correctly marked PASS/FAIL
+6. Verify Data Center still works.
+7. Verify existing blueprint upload/reconstruction still works.
+
+Do not run a large batch automatically during verification.
+
+--------------------------------------------------
+FINAL REPORT
+--------------------------------------------------
+
+At the end, report only:
+
+1. Files created
+2. Files modified
+3. Features implemented
+4. TypeScript/build result
+5. 10-class test result
+6. Any limitations or issues
+
+IMPORTANT:
+Do not fabricate accuracy, precision, recall, F1, confidence, processing time, or validation values.
+
+If something cannot currently be measured, explicitly report:
+
+"Not available"
+
+instead of estimating it.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-01T20:52:59+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\shriyash\Desktop\ArchiverseAi\README.md (LANGUAGE_MARKDOWN)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\shriyash\Desktop\ArchiverseAi\README.md (LANGUAGE_MARKDOWN)
+- c:\Users\shriyash\Desktop\ArchiverseAi\scratch\test_model.py (LANGUAGE_PYTHON)
+- c:\Users\shriyash\Desktop\ArchiverseAi\scratch\compare_hashes.py (LANGUAGE_PYTHON)
+- c:\Users\shriyash\Desktop\ArchiverseAi\index.html (LANGUAGE_HTML)
+- c:\Users\shriyash\Desktop\ArchiverseAi\scripts\generate_dataset.py (LANGUAGE_PYTHON)
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to GPT-OSS 120B (Medium). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

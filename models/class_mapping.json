@@ -1,0 +1,78 @@
+{
+  "idx_to_class": {
+    "0": "atlanta",
+    "1": "doublepier",
+    "2": "heathrow",
+    "3": "indira",
+    "4": "lshape",
+    "5": "rectangle",
+    "6": "simple_square",
+    "7": "square",
+    "8": "tshape",
+    "9": "ushape"
+  },
+  "class_to_idx": {
+    "atlanta": 0,
+    "doublepier": 1,
+    "heathrow": 2,
+    "indira": 3,
+    "lshape": 4,
+    "rectangle": 5,
+    "simple_square": 6,
+    "square": 7,
+    "tshape": 8,
+    "ushape": 9
+  },
+  "preset_mapping": {
+    "indira": {
+      "displayName": "Indira Gandhi T3",
+      "presetId": "del-igi-t3",
+      "presetName": "Indira Gandhi Intl - T3 Hub"
+    },
+    "heathrow": {
+      "displayName": "London Heathrow T5",
+      "presetId": "lhr-t5-sat",
+      "presetName": "London Heathrow - Terminal 5"
+    },
+    "atlanta": {
+      "displayName": "Atlanta Concourse",
+      "presetId": "atl-hartsfield-s",
+      "presetName": "Atlanta - Concourse T"
+    },
+    "square": {
+      "displayName": "Square Terminal",
+      "presetId": "topo-square",
+      "presetName": "Square Central Terminal"
+    },
+    "rectangle": {
+      "displayName": "Rectangular Terminal",
+      "presetId": "topo-rectangle",
+      "presetName": "Rectangular Terminal"
+    },
+    "simple_square": {
+      "displayName": "Simple Square",
+      "presetId": "topo-simplesq",
+      "presetName": "Simple Square Terminal"
+    },
+    "lshape": {
+      "displayName": "L Shape",
+      "presetId": "topo-lshape",
+      "presetName": "L-Shaped Terminal"
+    },
+    "ushape": {
+      "displayName": "U Shape",
+      "presetId": "topo-ushape",
+      "presetName": "U-Shaped Terminal"
+    },
+    "tshape": {
+      "displayName": "T Shape",
+      "presetId": "topo-tshape",
+      "presetName": "T-Shaped Terminal"
+    },
+    "doublepier": {
+      "displayName": "Double Pier",
+      "presetId": "topo-doublepier",
+      "presetName": "Double Pier Terminal"
+    }
+  }
+}
